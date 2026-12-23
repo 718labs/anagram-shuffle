@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Anagram Shuffle — Daily 7-Letter Word Game</title>
+  <meta name="description" content="Make as many words as you can from seven letters before time runs out. Daily puzzle with streaks, timed free play, offline install — no account." />
+  <meta name="theme-color" content="#0F172A" />
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="src/styles/tokens.css?v=20261223-anag001" />
+  <link rel="stylesheet" href="src/styles/app.css?v=20261223-anag001" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Anagram Shuffle" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"><i>A</i><i>S</i></span>
+        <div><div class="brand-name">Anagram Shuffle</div><div class="brand-sub">Seven letters, beat the clock</div></div>
+      </div>
+      <div class="topbar-actions">
+        <button id="stats-btn" class="icon-btn" aria-label="Statistics" title="Statistics">▦</button>
+        <button id="rules-btn" class="icon-btn" aria-label="How to play" title="How to play">?</button>
+        <button id="theme-btn" class="icon-btn" aria-label="Cycle theme" title="Theme">◐</button>
+        <button id="sound-btn" class="icon-btn" aria-label="Toggle sound" title="Sound">♪</button>
+      </div>
+    </header>
+
+    <nav class="mode-tabs" aria-label="Game mode">
+      <button id="tab-daily" class="tab active" type="button">Daily</button>
+      <button id="tab-free" class="tab" type="button">Free play</button>
+      <label class="round-len">Round
+        <select id="round-len" aria-label="Round length">
+          <option value="60">60s</option>
+          <option value="90" selected>90s</option>
+          <option value="180">3 min</option>
+        </select>
+      </label>
+    </nav>
+
+    <section class="hud" aria-label="Score and time">
+      <div class="hud-cell"><span class="hud-label">Score</span><span id="hud-score" class="hud-value">0</span></div>
+      <div class="hud-cell"><span class="hud-label">Words</span><span id="hud-words" class="hud-value">0</span></div>
+      <div class="hud-cell"><span class="hud-label">Time</span><span id="hud-time" class="hud-value mono">1:30</span></div>
+      <div class="hud-cell"><span class="hud-label" id="hud-streak-label">Streak</span><span id="hud-streak" class="hud-value">0</span></div>
+    </section>
+    <div class="timebar" aria-hidden="true"><div id="timebar-fill"></div></div>
+
+    <main class="play">
+      <div id="current" class="current" aria-live="polite" aria-label="Current word"></div>
+      <div id="message" class="message" role="status" aria-live="polite"></div>
+      <div id="tiles" class="tiles" role="group" aria-label="Letter tiles"></div>
+      <div class="controls">
+        <button id="shuffle-btn" class="btn btn-secondary" type="button">Shuffle</button>
+        <button id="clear-btn" class="btn btn-secondary" type="button">Clear</button>
+        <button id="enter-btn" class="btn btn-primary" type="button">Enter</button>
+      </div>
+      <button id="start-btn" class="btn btn-primary btn-wide" type="button">Start daily round</button>
+    </main>
+
+    <section class="found-wrap" aria-label="Found words">
+      <h2 class="found-title">Found <span id="found-count"></span></h2>
+      <div id="found" class="found"></div>
+    </section>
+
+    <div id="over-overlay" class="overlay" hidden>
+      <p class="win-title" id="over-title">Time!</p>
+      <p class="win-detail" id="over-detail"></p>
+      <div class="win-actions">
+        <button id="again-btn" class="btn btn-primary" type="button">Play again</button>
+        <button id="share-btn" class="btn btn-secondary" type="button">Share result</button>
+        <button id="review-btn" class="btn btn-secondary" type="button">Review words</button>
+      </div>
+    </div>
+
+    <dialog id="rules-dialog" class="dialog">
+      <h2>How to play</h2>
+      <p>You get <strong>seven letters</strong>. Make as many words as you can before the clock runs out.</p>
+      <ul>
+        <li>Words need <strong>3 or more letters</strong>; each tile can be used once per word.</li>
+        <li>Tap tiles or type on your keyboard. <strong>Enter</strong> submits, <strong>Backspace</strong> removes a letter, <strong>Space</strong> shuffles.</li>
+        <li>Scoring: 3 letters = 100, 4 = 200, 5 = 400, 6 = 700, 7 = 1,200.</li>
+        <li>Using <strong>all seven letters</strong> in one word earns a 500-point pangram bonus.</li>
+        <li><strong>Daily</strong>: same letters for everyone today; finishing builds your streak. Your daily round saves if you leave mid-game.</li>
+        <li><strong>Free play</strong>: fresh letters any time, pick 60s, 90s, or 3-minute rounds.</li>
+      </ul>
+      <h3>Install on your phone</h3>
+      <ul>
+        <li><strong>Android:</strong> tap the Install app button or use your browser menu.</li>
+        <li><strong>iPhone/iPad (Safari):</strong> tap Share, then Add to Home Screen.</li>
+        <li><strong>Desktop Chrome/Edge:</strong> click the install icon in the address bar.</li>
+        <li>Installed games open full-screen, work offline, and stats stay on your device.</li>
+      </ul>
+      <button class="btn btn-primary dialog-close" type="button">Got it</button>
+    </dialog>
+
+    <dialog id="stats-dialog" class="dialog">
+      <h2>Statistics</h2>
+      <div id="stats-body"></div>
+      <button class="btn btn-primary dialog-close" type="button">Close</button>
+    </dialog>
+
+    <footer class="foot">Client-only · no account · works offline once installed</footer>
+  </div>
+  <script type="module" src="src/app.js?v=20261223-anag001"></script>
+  <script type="module" src="src/pwa.js?v=20261223-anag001"></script>
+</body>
+</html>
